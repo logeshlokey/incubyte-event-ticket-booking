@@ -1,5 +1,4 @@
 import { Request, Response, NextFunction } from "express";
-
 import { verifyToken } from "../utils/jwt";
 
 export interface AuthRequest extends Request {
@@ -36,7 +35,6 @@ export const authenticate = (
     }
 
     req.user = verifyToken(token);
-
     next();
   } catch {
     res.status(401).json({
