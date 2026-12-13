@@ -134,6 +134,30 @@ describe("Event Management API - TDD", () => {
     expect(createdEvent).toBeDefined();
   });
 
+  it("should return an event by ID", async () => {
+    const event = await prisma.event.findUniqueOrThrow({
+      where: { eventCode },
+    });
+
+    const response = await request(app).get(`/api/events/${event.id}`);
+
+    expect(response.status).toBe(200);
+    expect(response.body.success).toBe(true);
+    expect(response.body.data.id).toBe(event.id);
+    expect(response.body.data.eventCode).toBe(eventCode);
+    expect(response.body.data.name).toBe("TDD Technology Conference");
+  });
+
+  it("should return 404 when an event does not exist", async () => {
+    const response = await request(app).get(
+      `/api/events/${randomUUID()}`
+    );
+
+    expect(response.status).toBe(404);
+    expect(response.body.success).toBe(false);
+    expect(response.body.message).toBe("Event not found");
+  });
+
   // 3. SEARCH EVENTS
 
   it("should search events by name", async () => {

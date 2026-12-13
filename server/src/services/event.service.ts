@@ -72,6 +72,18 @@ export const getUpcomingEvents = async () => {
   });
 };
 
+export const getEventById = async (id: string) => {
+  const event = await prisma.event.findUnique({
+    where: { id },
+  });
+
+  if (!event) {
+    throw new EventServiceError("Event not found", 404);
+  }
+
+  return event;
+};
+
 export interface EventSearchFilters {
   name?: string;
   venue?: string;

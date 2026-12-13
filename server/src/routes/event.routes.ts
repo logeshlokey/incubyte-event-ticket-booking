@@ -4,6 +4,7 @@ import {
   createEventController,
   deleteEventController,
   getUpcomingEventsController,
+  getEventByIdController,
   searchEventsController,
   updateEventController,
 } from "../controllers/event.controller";
@@ -22,6 +23,7 @@ const router = Router();
 
 // Public routes
 router.get("/search", searchEventsController);
+router.get("/:id", getEventByIdController);
 router.get("/", getUpcomingEventsController);
 
 // Admin-only routes
